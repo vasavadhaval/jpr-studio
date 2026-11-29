@@ -1,0 +1,8 @@
+{
+  "name": "JPR Studio",
+  "description": "Photography, cinematic wedding films, custom framing catalog, and printable customer billing for JPR Studio, Dediapada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

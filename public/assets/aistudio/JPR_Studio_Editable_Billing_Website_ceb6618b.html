@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JPR Studio | Photography • Films • Printing</title>
+<style>
+:root{--ink:#171717;--gold:#c99a43;--cream:#f7f3eb;--muted:#777;--line:#e8e0d4}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+header{background:#111;color:#fff;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--gold)}nav a{color:#eee;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{padding:75px 7%;background:linear-gradient(120deg,#171717,#35302a);color:white}
+.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.04;margin:0 0 18px}.hero span{color:var(--gold)}.hero p{max-width:650px;color:#ddd;line-height:1.7}
+.btn{border:0;background:var(--gold);color:#151515;padding:12px 18px;border-radius:4px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+.btn.dark{background:#222;color:white}.section{padding:55px 7%}.section h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{border:1px solid var(--line);padding:22px;border-radius:8px;background:#fff}.card h3{margin:0 0 10px}.price{color:#9b6d1c;font-weight:800;font-size:20px}
+.portfolio{background:var(--cream)}.tile{height:175px;border-radius:8px;background:linear-gradient(135deg,#d9c7a3,#66513a);display:flex;align-items:end;padding:18px;color:white;font-weight:700;letter-spacing:.4px}
+.billing{background:#f8f6f2}.billing-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.field{margin:10px 0}.field label{display:block;font-size:13px;color:#555;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #d8d0c5;border-radius:5px;background:white;font:inherit}
+table{width:100%;border-collapse:collapse;background:white}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:#eee8de}
+.total{text-align:right;padding:16px;background:white;border:1px solid var(--line);line-height:1.9}.total strong{font-size:22px}
+footer{background:#111;color:#ddd;padding:30px 7%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:700px){.billing-layout{grid-template-columns:1fr}nav{width:100%}.hero{padding:55px 6%}}
+@media print{header,nav,.hero,.section:not(#billing),footer,.controls{display:none!important}#billing{padding:0;background:white}.billing-layout>div:first-child{display:none}.billing-layout{display:block}}
+</style></head>
+<body>
+<header><div class="logo">JPR <span style="color:white">STUDIO</span></div><button class="btn" type="button" onclick="toggleEditor()">Edit Website</button><nav><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#catalog">Catalog</a><a href="#billing">Billing</a><a href="#contact">Contact</a></nav></header>
+<section class="hero"><h1>Stories. Frames.<br><span>Forever.</span></h1><p>Wedding films, candid photography, cinematic videography, photo framing and printing — crafted with care at JPR Studio.</p><a class="btn" href="#portfolio">Explore Our Work</a><a class="btn dark" href="#billing">Create Invoice</a></section>
+<section class="section" id="siteEditor" style="display:none;background:#fff8e9;border:2px solid #c99a43">
+<h2>Website Editor</h2><p class="sub">Edit text directly on the page, update catalog prices, then save. Saved changes stay in this browser.</p>
+<div class="controls"><button class="btn" onclick="enableEditing()">Edit page text</button><button class="btn" onclick="saveWebsite()">Save changes</button><button class="btn dark" onclick="editCatalog()">Edit catalog prices</button><button class="btn dark" onclick="resetWebsite()">Reset website</button></div>
+<div id="catalogEditor" style="display:none;margin-top:16px"></div><p id="editMessage" aria-live="polite"></p></section>
+<section class="section" id="services"><h2>Our Services</h2><p class="sub">Photography and creative services for your special moments.</p><div class="grid">
+<div class="card"><h3>Wedding Films</h3><p>Story-driven wedding cinematography and highlights.</p></div><div class="card"><h3>Candid Photography</h3><p>Natural emotions, real moments and portraits.</p></div><div class="card"><h3>Photo & Videography</h3><p>Complete event coverage and professional editing.</p></div><div class="card"><h3>Pre / Post Wedding</h3><p>Couple sessions, cinematic locations and creative concepts.</p></div><div class="card"><h3>Photo Framing & LED Print</h3><p>Custom photo frames and premium print finishing.</p></div><div class="card"><h3>Cards & ID Photos</h3><p>Invitation cards, identity photos and print solutions.</p></div></div></section>
+<section class="section portfolio" id="portfolio"><h2>Selected Work</h2><p class="sub">Replace these sample panels with your actual wedding, portrait and product photographs.</p><div class="grid"><div class="tile">Wedding Stories</div><div class="tile">Candid Moments</div><div class="tile">Cinematic Films</div><div class="tile">Frames & Prints</div></div></section>
+<section class="section" id="catalog"><h2>Studio Catalog</h2><p class="sub">Sample frame and print prices (₹). Edit rates to match your current price list.</p><div class="grid" id="products"></div></section>
+<section class="section billing" id="billing"><h2>Billing & Invoice</h2><p class="sub">Create a customer bill, add services or catalog items, and print / save as PDF.</p><div class="billing-layout">
+<div class="card"><h3>Invoice Details</h3><div class="field"><label>Customer name</label><input id="customer" placeholder="Customer name"></div><div class="field"><label>Phone</label><input id="phone" placeholder="Customer phone"></div><div class="field"><label>Invoice number</label><input id="invoice" value="JPR-001"></div><div class="field"><label>Invoice date</label><input id="date" type="date"></div><h3>Add item</h3><div class="field"><label>Catalog item</label><select id="item"></select></div><div class="field"><label>Quantity</label><input id="qty" type="number" min="1" value="1"></div><button class="btn" onclick="addItem()">Add to bill</button><div class="field"><label>Custom item / service</label><input id="custom" placeholder="Service name"></div><div class="field"><label>Rate (₹)</label><input id="rate" type="number" min="0" placeholder="Amount"></div><button class="btn dark" onclick="addCustom()">Add custom</button></div>
+<div><div class="card" id="invoicePrint"><h3>JPR STUDIO</h3><p>Photography • Cinematography • Printing<br>Dediapada, Gujarat</p><hr><p><b>Invoice:</b> <span id="outInv">JPR-001</span><br><b>Date:</b> <span id="outDate"></span><br><b>Customer:</b> <span id="outCustomer">—</span><br><b>Phone:</b> <span id="outPhone">—</span></p><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th class="controls">×</th></tr></thead><tbody id="rows"></tbody></table><div class="field"><label>Discount (₹)</label><input id="discount" type="number" min="0" value="0" oninput="render()"></div><div class="total">Subtotal: ₹<span id="subtotal">0</span><br>Discount: ₹<span id="disc">0</span><br><strong>Total: ₹<span id="grand">0</span></strong></div><p style="font-size:12px;color:#777">Thank you for choosing JPR Studio!</p></div><div class="controls"><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn dark" onclick="clearBill()">New bill</button></div></div>
+</div></section>
+<section class="section" id="contact"><h2>Visit / Contact</h2><p class="sub">JPR Studio • Nizami Complex, Birsa Munda Chowk, Char Rasta, Dediapada</p><p><b>Call:</b> 8511982277 · 6355858892</p><a class="btn" href="https://wa.me/918511982277">WhatsApp Studio</a></section>
+<footer><div><b class="logo">JPR STUDIO</b><p>Capturing moments. Creating memories.</p></div><div>© JPR Studio · Dediapada, Gujarat</div></footer>
+<script>
+const catalog=[["6×8 Photo Frame",140],["8×12 Photo Frame",240],["10×12 Photo Frame",280],["12×15 Photo Frame",400],["12×18 Photo Frame",450],["16×24 Photo Frame",670],["20×30 Photo Frame",1100],["Wedding Photography Package",0],["Cinematography Package",0],["Photo / LED Print",0]];
+let catalog=JSON.parse(localStorage.getItem("jpr_catalog")||"null")||defaultCatalog;
+let bill=[];const money=n=>Number(n||0).toLocaleString("en-IN");
+function setup(){restoreWebsite();document.getElementById("date").value=new Date().toISOString().slice(0,10);let p=document.getElementById("products"),s=document.getElementById("item");catalog.forEach((x,i)=>{p.innerHTML+=`<div class="card"><h3>${x[0]}</h3><div class="price">${x[1]? "₹"+money(x[1]):"Ask for quote"}</div></div>`;s.innerHTML+=`<option value="${i}">${x[0]} ${x[1]?"— ₹"+x[1]:"— Custom rate"}</option>`});["customer","phone","invoice","date"].forEach(id=>document.getElementById(id).addEventListener("input",sync));sync()}
+function sync(){outInv.textContent=invoice.value;outDate.textContent=date.value;outCustomer.textContent=customer.value||"—";outPhone.textContent=phone.value||"—"}
+function addItem(){let x=catalog[item.value],q=Math.max(1,+qty.value||1);if(!x[1]){custom.value=x[0];return}bill.push({name:x[0],q,rate:x[1]});render()}
+function addCustom(){if(!custom.value.trim()||rate.value==="")return;bill.push({name:custom.value.trim(),q:Math.max(1,+qty.value||1),rate:+rate.value});custom.value="";rate.value="";render()}
+function render(){rows.innerHTML=bill.map((x,i)=>`<tr><td>${x.name}</td><td>${x.q}</td><td>₹${money(x.rate)}</td><td>₹${money(x.q*x.rate)}</td><td class="controls"><button onclick="bill.splice(${i},1);render()">×</button></td></tr>`).join("");let sub=bill.reduce((a,x)=>a+x.q*x.rate,0),d=Math.min(sub,Math.max(0,+discount.value||0));subtotal.textContent=money(sub);disc.textContent=money(d);grand.textContent=money(sub-d)}
+function clearBill(){bill=[];customer.value="";phone.value="";discount.value=0;render();sync();invoice.value="JPR-"+String(Math.floor(Math.random()*900)+100);sync()}
+setup();
+</script></body></html>
